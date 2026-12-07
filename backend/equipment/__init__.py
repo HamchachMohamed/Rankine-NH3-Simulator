@@ -1,0 +1,1 @@
+"""Equipment mathematical models package."""

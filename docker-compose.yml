@@ -1,0 +1,27 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: rankine-nh3-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - rankine_data:/app/data
+    environment:
+      - RANKINE_DB_PATH=/app/data/rankine.db
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: rankine-nh3-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  rankine_data:
